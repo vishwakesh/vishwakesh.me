@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "site": "vishwakesh.me",
-  "lastUpdated": "2026-11-20",
+  "lastUpdated": "2026-12-05",
   "animeWatchlist": [
     {
       "id": "my-hero-academia",
@@ -156,30 +156,31 @@
   ],
   "projects": [
     {
-      "id": "nodebase",
-      "title": "Nodebase",
+      "id": "beamhermits",
+      "title": "BEAMHERMITS",
       "description": "A free, open-source project.",
-      "progress": "v4.5",
+      "progress": "v5",
       "workStatus": "in_progress",
       "statusText": "Currently working on it.",
-      "links": [{ "label": "GitHub", "url": "https://github.com/vishwakesh/nodebase" }],
-      "imageUrl": "https://kommodo.ai/i/5C65LAUWoobvVfkd0PtB"
+      "links": [{ "label": "GitHub", "url": "https://github.com/vishwakesh/beamhermits.git" }],
+      "imageUrl": "https://kommodo.ai/i/ZuRtiXLJWMaTj65GjJry",
+      "logoUrl": "https://kommodo.ai/i/9gs6cbcmhv1ZODOqUE8o"
     },
     {
       "id": "world-of-wonder",
-      "title": "World of Wonder",
+      "title": "Wonder of World",
       "description": "A project focused on discovering interesting places around the world.",
       "progress": "Planning",
       "workStatus": "paused",
       "statusText": "Paused for 7 days.",
-      "pauseTimer": { "durationDays": 7, "startedAt": "2026-11-20", "endsAt": "2026-11-27" },
+      "pauseTimer": { "durationDays": 7, "startedAt": "2026-12-05", "endsAt": "2026-12-12" },
       "links": [],
       "imageUrl": "https://kommodo.ai/i/PpLXMDowsoGdW5rq8fpS"
     },
     {
       "id": "spytown",
       "title": "SPYTOWN",
-      "description": "An anime-focused video clipping project.",
+      "description": "Adding clips while waiting for investors.",
       "progress": "Waiting for investors; adding clips whenever possible.",
       "workStatus": "completed",
       "statusText": "Development marked as finished; currently awaiting investment and continuing to add clips.",
@@ -189,7 +190,7 @@
     {
       "id": "quasar",
       "title": "Quasar",
-      "description": "Project details to be added.",
+      "description": "Planning; currently offline.",
       "progress": "Planning",
       "workStatus": "offline",
       "statusText": "Currently offline.",
@@ -202,7 +203,7 @@
       "description": "A creative and digital services project.",
       "progress": "Finished",
       "workStatus": "completed",
-      "statusText": "Paused until the date originally provided: 2026-01-15.",
+      "statusText": "Paused until January 15, 2026.",
       "pausedUntil": "2026-01-15",
       "links": [{ "label": "Website", "url": "https://www.quxoagency.xyz/" }],
       "imageUrl": "https://kommodo.ai/i/4LyRTt604HPam73zJd0Q"
@@ -238,9 +239,7 @@
     }
   ],
   "dataNotes": [
-    "The Quxo pause date was preserved exactly as provided. January 15, 2026 is before the lastUpdated date of November 20, 2026, so confirm whether the intended date was January 15, 2027.",
-    "The World of Wonder pause timer uses November 20, 2026 as its start date and November 27, 2026 as its end date. Adjust these values if the pause started on another day.",
-    "The zip archive mentioned for additional images was not available in this conversation. Existing image URLs have been included as imageUrl fields.",
-    "Unknown project years and server URLs are represented as null rather than fabricated values."
+    "The Wonder of World seven-day pause timer runs from December 5 to December 12, 2026.",
+    "APICMC and VKMC server URLs were not provided."
   ]
 }

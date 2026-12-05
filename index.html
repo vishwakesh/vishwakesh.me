@@ -832,6 +832,30 @@ main.container {
   color: var(--sage);
 }
 
+.library-list {
+  display: grid;
+  gap: 0.7rem;
+  list-style: none;
+}
+
+.library-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: var(--cream);
+  font-size: 0.92rem;
+}
+
+.library-author {
+  color: var(--sage);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
 /* Interactive Checklist */
 .checklist {
   display: flex;
@@ -966,7 +990,7 @@ main.container {
 
 .project-thumb {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   position: relative;
@@ -1032,6 +1056,32 @@ main.container {
   color: var(--mint);
   opacity: 0.9;
   flex: 1;
+}
+
+.project-status {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--sage);
+}
+
+.pause-countdown {
+  display: inline-block;
+  margin-left: 0.25rem;
+  color: var(--lime);
+  font-weight: 600;
+}
+
+.project-thumb .project-logo {
+  position: absolute;
+  z-index: 1;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
 .project-footer {
@@ -2109,7 +2159,32 @@ main.container {
   }
 
   .anime-grid {
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.35rem;
+    padding-bottom: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(183, 227, 107, 0.45) rgba(255, 255, 255, 0.08);
+  }
+
+  .anime-grid::-webkit-scrollbar {
+    height: 7px;
+  }
+
+  .anime-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+  }
+
+  .anime-grid::-webkit-scrollbar-thumb {
+    background: rgba(183, 227, 107, 0.45);
+    border-radius: 999px;
+  }
+
+  .anime-card {
+    flex: 0 0 365px;
+    scroll-snap-align: start;
   }
 }
 
@@ -2392,42 +2467,23 @@ main.container {
           </div>
         </article>
 
-        <!-- Daily Log Card -->
+        <!-- Library Card -->
         <article class="glass-card bento-log">
           <div class="card-header">
             <span class="card-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B7E36B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="3" />
-                <path d="M8 9h8M8 13h6M8 17h4" />
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+                <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8" />
               </svg>
             </span>
-            <h2 class="card-title">Daily log</h2>
+            <h2 class="card-title">Library</h2>
           </div>
-          <ul class="timeline-list" id="dailyLogList">
-            <li class="timeline-item">
-              <span class="timeline-marker" aria-hidden="true"></span>
-              <div class="timeline-content" contenteditable="true" spellcheck="false" aria-label="Editable log entry 1">
-                <time class="log-date">12 Nov 2026</time>
-                <span class="log-sep">—</span>
-                <span class="log-text">Practised the grouped-data median method and solving for missing frequencies p and q.</span>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-marker" aria-hidden="true"></span>
-              <div class="timeline-content" contenteditable="true" spellcheck="false" aria-label="Editable log entry 2">
-                <time class="log-date">11 Nov 2026</time>
-                <span class="log-sep">—</span>
-                <span class="log-text">Worked on Class 10 maths, including linear equations and arithmetic progressions.</span>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-marker" aria-hidden="true"></span>
-              <div class="timeline-content" contenteditable="true" spellcheck="false" aria-label="Editable log entry 3">
-                <time class="log-date">08 Nov 2026</time>
-                <span class="log-sep">—</span>
-                <span class="log-text">Worked on the World of Wonder MVP and pushed for a more distinctive, textured UI.</span>
-              </div>
-            </li>
+          <ul class="library-list" aria-label="Books in my library">
+            <li class="library-item"><span>Ikigai</span><span class="library-author">Héctor García &amp; Francesc Miralles</span></li>
+            <li class="library-item"><span>The Psychology of Money</span><span class="library-author">Morgan Housel</span></li>
+            <li class="library-item"><span>Build, Don't Talk</span><span class="library-author">Raj Shamani</span></li>
+            <li class="library-item"><span>The Subtle Art of Not Giving a F*ck</span><span class="library-author">Mark Manson</span></li>
+            <li class="library-item"><span>Atomic Habits</span><span class="library-author">James Clear</span></li>
           </ul>
         </article>
 
@@ -2440,51 +2496,51 @@ main.container {
                 <path d="M9 12l2 2 4-4" />
               </svg>
             </span>
-            <h2 class="card-title">Things I want to do</h2>
+            <h2 class="card-title">Things I want to do · Dec 2026</h2>
           </div>
           <ul class="checklist" id="todoChecklist">
             <li class="checklist-item">
               <label class="check-label">
-                <input type="checkbox" class="check-input" data-task-id="task-1" />
+                <input type="checkbox" class="check-input" data-task-id="goal-2026-1" />
                 <span class="check-box" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </span>
-                <span class="check-text">Prepare for CBSE Class 10 boards.</span>
+                <span class="check-text">Write 5 articles by the end of 2026.</span>
               </label>
             </li>
             <li class="checklist-item">
               <label class="check-label">
-                <input type="checkbox" class="check-input" data-task-id="task-2" />
+                <input type="checkbox" class="check-input" data-task-id="goal-2026-2" />
                 <span class="check-box" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </span>
-                <span class="check-text">Build the Nodebase V4 foundation.</span>
+                <span class="check-text">Read 5 books.</span>
               </label>
             </li>
             <li class="checklist-item">
               <label class="check-label">
-                <input type="checkbox" class="check-input" data-task-id="task-3" />
+                <input type="checkbox" class="check-input" data-task-id="goal-2026-3" />
                 <span class="check-box" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </span>
-                <span class="check-text">Ship the World of Wonder MVP.</span>
+                <span class="check-text">Work on BEAMHERMITS V6.</span>
               </label>
             </li>
             <li class="checklist-item">
               <label class="check-label">
-                <input type="checkbox" class="check-input" data-task-id="task-4" />
+                <input type="checkbox" class="check-input" data-task-id="goal-2026-4" />
                 <span class="check-box" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </span>
-                <span class="check-text">Improve English fluency and coding skills.</span>
+                <span class="check-text">Automate all my side hustles.</span>
               </label>
             </li>
           </ul>
@@ -2932,11 +2988,14 @@ const PROJECTS_DATA = [
   {
     id: "world-of-wonder",
     image: "https://kommodo.ai/i/PpLXMDowsoGdW5rq8fpS",
-    title: "World of Wonder",
+    title: "Wonder of World",
     year: '2026',
     shortDesc: "Discover the world’s hidden wonders",
     extendedDesc:
-      "A community-powered platform for discovering underrated places around the world. Its hybrid discovery and social experience combines an image feed, interactive map, destination pages, search, authentication, and saved collections.",
+      "Progress: Planning. Work status: paused for seven days. A community-powered platform for discovering underrated places around the world, with an image feed, interactive map, destination pages, search, authentication, and saved collections.",
+    progress: "Planning",
+    statusText: "Paused",
+    pauseTimer: { endsAt: "2026-12-12T23:59:59Z" },
     categories: ["Web", "Design"],
     tech: ["MapLibre", "Supabase", "MongoDB"],
     links: [
@@ -2963,9 +3022,11 @@ const PROJECTS_DATA = [
     image: "https://kommodo.ai/i/ojISnZpcWUg4InBKeAg9",
     title: "SPYTOWN.FUN",
     year: '2026',
-    shortDesc: "Anime-first AI video clipping",
+    shortDesc: "Waiting for investors · adding clips",
     extendedDesc:
-      "An AI-powered, anime-first video clipping platform. The planned system includes source-video processing, credit-based clipping, Cloudflare R2 storage, and FFmpeg integration.",
+      "Progress: Waiting for investors while adding clips. Work status: finished. An AI-powered, anime-first video clipping platform.",
+    progress: "Waiting for investors",
+    statusText: "Finished · adding clips",
     categories: ["Web", "Other"],
     tech: ["Rust", "Axum", "SQLite", "Cloudflare R2", "FFmpeg"],
     links: [
@@ -2992,9 +3053,11 @@ const PROJECTS_DATA = [
     image: "https://kommodo.ai/i/Bq0V4qTqBnUofgIGv8YK",
     title: "QUASAR",
     year: '2026',
-    shortDesc: "AI-powered Discord management",
+    shortDesc: "Planning · offline",
     extendedDesc:
-      "An AI-powered Discord server management and automation concept for businesses and communities, previously developed under the name TANDEM. Its direction includes specialist AI roles, server knowledge bases, team workspaces, and support-ticket workflows.",
+      "Progress: Planning. Work status: offline. An AI-powered Discord server management and automation concept for businesses and communities.",
+    progress: "Planning",
+    statusText: "Offline",
     categories: ["Web", "Other"],
     tech: ["Rust", "Axum", "Discord", "AI"],
     links: [
@@ -3048,17 +3111,20 @@ const PROJECTS_DATA = [
       </svg>`
   },
   {
-    id: "nodebase",
-    image: "https://kommodo.ai/i/5C65LAUWoobvVfkd0PtB",
-    title: "NODEBASE",
+    id: "beamhermits",
+    image: "https://kommodo.ai/i/ZuRtiXLJWMaTj65GjJry",
+    logo: "https://kommodo.ai/i/9gs6cbcmhv1ZODOqUE8o",
+    title: "BEAMHERMITS",
     year: '2026',
-    shortDesc: "Self-hosted tools for creators",
+    shortDesc: "Free, open-source project · v5",
     extendedDesc:
-      "A mobile-friendly, self-hosted platform combining Discord bot hosting with personal file-cloud functionality. The V4 direction includes multi-tenant infrastructure, a web panel, and Docker-based bot execution.",
+      "Progress: v5. Work status: currently working on it. BEAMHERMITS is a free, open-source project; the next goal is V6.",
+    progress: "v5",
+    statusText: "Working on it",
     categories: ["Web", "Other"],
     tech: ["React", "TypeScript", "Vite", "Fastify", "Docker"],
     links: [
-      { label: "GitHub", url: "https://github.com/vishwakesh/nodebase" }
+      { label: "GitHub", url: "https://github.com/vishwakesh/beamhermits.git" }
     ],
     thumbSvg: `
       <svg viewBox="0 0 400 250" fill="none">
@@ -3074,9 +3140,11 @@ const PROJECTS_DATA = [
     image: "https://kommodo.ai/i/4LyRTt604HPam73zJd0Q",
     title: "Quxo",
     year: '2026',
-    shortDesc: "Editing and AI-coding services",
+    shortDesc: "Finished · paused until January 15, 2026",
     extendedDesc:
-      "A service-business concept aimed at Indian gaming YouTubers, offering video editing and AI-assisted coding services. It also includes the CLIP STUDIO creative direction with the tagline \"Turn moments into momentum.\"",
+      "Progress: Finished. Work status: finished. Paused until January 15, 2026. A service-business concept offering video editing and AI-assisted coding services.",
+    progress: "Finished",
+    statusText: "Paused until January 15, 2026",
     categories: ["Design", "Other"],
     tech: ["Motion Design", "Color Grading", "Sound Sync", "Brand Identity"],
     links: [
@@ -3117,6 +3185,46 @@ const PROJECTS_DATA = [
         </defs>
         <rect width="400" height="250" fill="url(#cybGrad)"/>
         <path d="M150 100L110 125L150 150M250 100L290 125L250 150" stroke="#B7E36B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 82L175 168" stroke="#DDEBD9" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      </svg>`
+  },
+  {
+    id: "apicmc",
+    image: "https://kommodo.ai/i/E3ATrsYors7tZFmiDIKO",
+    title: "APICMC",
+    year: '2026',
+    shortDesc: "Minecraft server · done",
+    extendedDesc:
+      "Progress: Done. Work status: finished. Paused because the owners could no longer cover the bills. No server URL was provided.",
+    progress: "Done",
+    statusText: "Paused · owners could not cover bills",
+    categories: ["Other"],
+    tech: ["Minecraft"],
+    links: [],
+    thumbSvg: `
+      <svg viewBox="0 0 400 250" fill="none">
+        <rect width="400" height="250" fill="#162F21"/>
+        <path d="M118 91h164v88H118z" fill="#264D36" stroke="#B7E36B" stroke-width="3"/>
+        <path d="M145 118h20v20h-20zm45 0h20v20h-20zm45 0h20v20h-20z" fill="#B7E36B"/>
+      </svg>`
+  },
+  {
+    id: "vkmc",
+    image: "https://kommodo.ai/i/606JNNb3WADg9bUytILY",
+    title: "VKMC",
+    year: '2026',
+    shortDesc: "$500 earned · maintenance mode",
+    extendedDesc:
+      "Progress: Made $500. Work status: maintenance mode because API credits ran out. Season 6 milestone dated December 1, 2026. No server URL was provided.",
+    progress: "$500 earned",
+    statusText: "Maintenance mode · API credits exhausted",
+    categories: ["Other"],
+    tech: ["Minecraft"],
+    links: [],
+    thumbSvg: `
+      <svg viewBox="0 0 400 250" fill="none">
+        <rect width="400" height="250" fill="#162F21"/>
+        <path d="M118 91h164v88H118z" fill="#264D36" stroke="#B7E36B" stroke-width="3"/>
+        <path d="M145 118h20v20h-20zm45 0h20v20h-20zm45 0h20v20h-20z" fill="#B7E36B"/>
       </svg>`
   }
 ];
@@ -3445,35 +3553,6 @@ function initHomeInteractions() {
     });
   }
 
-  const dailyLogList = document.getElementById('dailyLogList');
-  if (dailyLogList) {
-    const logStorageKey = 'vishwakesh_daily_log_v1';
-    const entries = dailyLogList.querySelectorAll('.timeline-content');
-
-    try {
-      const savedLogs = JSON.parse(localStorage.getItem(logStorageKey));
-      if (Array.isArray(savedLogs)) {
-        entries.forEach((entry, index) => {
-          if (savedLogs[index]) {
-            entry.innerHTML = savedLogs[index];
-          }
-        });
-      }
-    } catch {
-      // Fallback to default HTML entries
-    }
-
-    entries.forEach((entry) => {
-      entry.addEventListener('input', () => {
-        const currentLogs = Array.from(entries).map((el) => el.innerHTML);
-        try {
-          localStorage.setItem(logStorageKey, JSON.stringify(currentLogs));
-        } catch {
-          // Ignore storage errors
-        }
-      });
-    });
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3503,6 +3582,7 @@ function renderProjects(filter = 'All') {
         <div class="project-thumb" aria-hidden="true">
           ${project.thumbSvg}
         ${project.image ? `<img class="project-img" src="${project.image}" alt="${project.title} preview" loading="lazy" onerror="this.remove()">` : ''}
+        ${project.logo ? `<img class="project-logo" src="${project.logo}" alt="" loading="lazy" onerror="this.remove()">` : ''}
         </div>
         <div class="project-body">
           <div class="project-meta-top">
@@ -3510,6 +3590,7 @@ function renderProjects(filter = 'All') {
             <span class="project-year">${project.year}</span>
           </div>
           <p class="project-desc">${project.shortDesc}</p>
+          <p class="project-status">${project.progress || ''}${project.statusText ? ` · ${project.statusText}` : ''}${project.pauseTimer ? ` <span class="pause-countdown" data-pause-until="${project.pauseTimer.endsAt}"></span>` : ''}</p>
           <div class="project-footer">
             <div class="pill-group">
               ${project.categories.map((cat) => `<span class="pill">${cat}</span>`).join('')}
@@ -3526,6 +3607,8 @@ function renderProjects(filter = 'All') {
     )
     .join('');
 
+  updatePauseCountdowns();
+
   gallery.querySelectorAll('.project-card').forEach((card) => {
     const openHandler = () => {
       const projectId = card.dataset.projectId;
@@ -3539,6 +3622,20 @@ function renderProjects(filter = 'All') {
         openHandler();
       }
     });
+  });
+}
+
+function updatePauseCountdowns() {
+  document.querySelectorAll('[data-pause-until]').forEach((timer) => {
+    const remaining = Date.parse(timer.dataset.pauseUntil) - Date.now();
+    if (remaining <= 0) {
+      timer.textContent = 'Pause timer ended';
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    timer.textContent = `(${days}d ${hours}h remaining)`;
   });
 }
 
@@ -4219,6 +4316,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initHomeInteractions();
   initProjectFiltering();
+  window.setInterval(updatePauseCountdowns, 60000);
   initProjectModal();
   initAnimePage();
   initContactPage();
