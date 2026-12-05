@@ -163,8 +163,8 @@
       "workStatus": "in_progress",
       "statusText": "Currently working on it.",
       "links": [{ "label": "GitHub", "url": "https://github.com/vishwakesh/beamhermits.git" }],
-      "imageUrl": "https://kommodo.ai/i/ZuRtiXLJWMaTj65GjJry",
-      "logoUrl": "https://kommodo.ai/i/9gs6cbcmhv1ZODOqUE8o"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/ZuRtiXLJWMaTj65GjJry/image.png",
+      "logoUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/9gs6cbcmhv1ZODOqUE8o/image.png"
     },
     {
       "id": "world-of-wonder",
@@ -175,7 +175,7 @@
       "statusText": "Paused for 7 days.",
       "pauseTimer": { "durationDays": 7, "startedAt": "2026-12-05", "endsAt": "2026-12-12" },
       "links": [],
-      "imageUrl": "https://kommodo.ai/i/PpLXMDowsoGdW5rq8fpS"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/PpLXMDowsoGdW5rq8fpS/image.png"
     },
     {
       "id": "spytown",
@@ -185,7 +185,7 @@
       "workStatus": "completed",
       "statusText": "Development marked as finished; currently awaiting investment and continuing to add clips.",
       "links": [{ "label": "Website", "url": "https://spytown.fun/" }],
-      "imageUrl": "https://kommodo.ai/i/ojISnZpcWUg4InBKeAg9"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/ojISnZpcWUg4InBKeAg9/image.png"
     },
     {
       "id": "quasar",
@@ -195,7 +195,7 @@
       "workStatus": "offline",
       "statusText": "Currently offline.",
       "links": [],
-      "imageUrl": "https://kommodo.ai/i/Bq0V4qTqBnUofgIGv8YK"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/Bq0V4qTqBnUofgIGv8YK/image.png"
     },
     {
       "id": "quxo",
@@ -206,7 +206,7 @@
       "statusText": "Paused until January 15, 2026.",
       "pausedUntil": "2026-01-15",
       "links": [{ "label": "Website", "url": "https://www.quxoagency.xyz/" }],
-      "imageUrl": "https://kommodo.ai/i/4LyRTt604HPam73zJd0Q"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/4LyRTt604HPam73zJd0Q/image.png"
     },
     {
       "id": "apicmc",
@@ -220,7 +220,7 @@
       "workStatus": "completed",
       "statusText": "Paused because the owners could no longer cover the bills.",
       "links": [{ "label": "Server", "url": null }],
-      "imageUrl": "https://kommodo.ai/i/E3ATrsYors7tZFmiDIKO"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/E3ATrsYors7tZFmiDIKO/image.png"
     },
     {
       "id": "vkmc",
@@ -235,7 +235,7 @@
       "statusText": "In maintenance mode because API credits have run out.",
       "nextMilestone": { "name": "S6", "date": "2026-12-01" },
       "links": [{ "label": "Server", "url": null }],
-      "imageUrl": "https://kommodo.ai/i/606JNNb3WADg9bUytILY"
+      "imageUrl": "https://plain-apac-prod-public.komododecks.com/202611/13/606JNNb3WADg9bUytILY/image.png"
     }
   ],
   "dataNotes": [

@@ -1026,7 +1026,7 @@ main.container {
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .project-thumb .project-logo {
@@ -2995,7 +2995,7 @@ const PROJECTS_DATA = [
   },
   {
     id: "world-of-wonder",
-    image: "https://kommodo.ai/i/PpLXMDowsoGdW5rq8fpS",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/PpLXMDowsoGdW5rq8fpS/image.png",
     title: "Wonder of World",
     year: '2026',
     shortDesc: "Discover the world’s hidden wonders",
@@ -3027,7 +3027,7 @@ const PROJECTS_DATA = [
   },
   {
     id: "spytown",
-    image: "https://kommodo.ai/i/ojISnZpcWUg4InBKeAg9",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/ojISnZpcWUg4InBKeAg9/image.png",
     title: "SPYTOWN.FUN",
     year: '2026',
     shortDesc: "Waiting for investors · adding clips",
@@ -3058,7 +3058,7 @@ const PROJECTS_DATA = [
   },
   {
     id: "quasar",
-    image: "https://kommodo.ai/i/Bq0V4qTqBnUofgIGv8YK",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/Bq0V4qTqBnUofgIGv8YK/image.png",
     title: "QUASAR",
     year: '2026',
     shortDesc: "Planning · offline",
@@ -3120,8 +3120,8 @@ const PROJECTS_DATA = [
   },
   {
     id: "beamhermits",
-    image: "https://kommodo.ai/i/ZuRtiXLJWMaTj65GjJry",
-    logo: "https://kommodo.ai/i/9gs6cbcmhv1ZODOqUE8o",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/ZuRtiXLJWMaTj65GjJry/image.png",
+    logo: "https://plain-apac-prod-public.komododecks.com/202611/13/9gs6cbcmhv1ZODOqUE8o/image.png",
     title: "BEAMHERMITS",
     year: '2026',
     shortDesc: "Free, open-source project · v5",
@@ -3145,7 +3145,7 @@ const PROJECTS_DATA = [
   },
   {
     id: "quxo",
-    image: "https://kommodo.ai/i/4LyRTt604HPam73zJd0Q",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/4LyRTt604HPam73zJd0Q/image.png",
     title: "Quxo",
     year: '2026',
     shortDesc: "Finished · paused until January 15, 2026",
@@ -3197,7 +3197,7 @@ const PROJECTS_DATA = [
   },
   {
     id: "apicmc",
-    image: "https://kommodo.ai/i/E3ATrsYors7tZFmiDIKO",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/E3ATrsYors7tZFmiDIKO/image.png",
     title: "APICMC",
     year: '2026',
     shortDesc: "Minecraft server · done",
@@ -3217,7 +3217,7 @@ const PROJECTS_DATA = [
   },
   {
     id: "vkmc",
-    image: "https://kommodo.ai/i/606JNNb3WADg9bUytILY",
+    image: "https://plain-apac-prod-public.komododecks.com/202611/13/606JNNb3WADg9bUytILY/image.png",
     title: "VKMC",
     year: '2026',
     shortDesc: "$500 earned · maintenance mode",
@@ -3589,8 +3589,8 @@ function renderProjects(filter = 'All') {
       >
         <div class="project-thumb" aria-hidden="true">
           ${project.thumbSvg}
-        ${project.image ? `<img class="project-img" src="${project.image}" alt="${project.title} preview" loading="lazy" onerror="this.remove()">` : ''}
-        ${project.logo ? `<img class="project-logo" src="${project.logo}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+        ${project.image ? `<img class="project-img" src="${project.image}" alt="${project.title} preview" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src.endsWith('.png'))this.src=this.src.replace(/\\.png$/,'.jpg');else this.remove()">` : ''}
+        ${project.logo ? `<img class="project-logo" src="${project.logo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src.endsWith('.png'))this.src=this.src.replace(/\\.png$/,'.jpg');else this.remove()">` : ''}
         </div>
         <div class="project-body">
           <div class="project-meta-top">
@@ -3681,12 +3681,17 @@ function openProjectModal(projectId, triggerElement) {
   document.getElementById('modalProjectTitle').textContent = project.title;
   const modalThumb = document.getElementById('modalProjectThumb');
   modalThumb.innerHTML = project.image
-    ? `<img src="${project.image}" alt="${project.title} preview" loading="lazy">`
+    ? `<img src="${project.image}" alt="${project.title} preview" loading="lazy" referrerpolicy="no-referrer">`
     : project.thumbSvg;
   if (project.image) {
-    modalThumb.querySelector('img')?.addEventListener('error', () => {
-      modalThumb.innerHTML = project.thumbSvg;
-    }, { once: true });
+    const image = modalThumb.querySelector('img');
+    image?.addEventListener('error', () => {
+      if (image.src.endsWith('.png')) {
+        image.src = image.src.replace(/\.png$/, '.jpg');
+      } else {
+        modalThumb.innerHTML = project.thumbSvg;
+      }
+    });
   }
   document.getElementById('modalProjectDesc').textContent = project.extendedDesc;
 
