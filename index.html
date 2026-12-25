@@ -5006,97 +5006,235 @@ document.addEventListener('DOMContentLoaded', () => {
   maybeLoad();
 })();
 
-/* ---------- Blog page: posts come from the Render API (MongoDB) ---------- */
+
+/* ---------- Blog page: Supabase ---------- */
 (function initBlogPage() {
-  const API = 'https://YOUR-API.onrender.com'; // <- your Render URL
   const view = document.getElementById('view-blog');
   if (!view) return;
-  const $ = (id) => document.getElementById(id);
-  const listEl = $('blList'), postEl = $('blPost'), gridEl = $('blGrid'), msgEl = $('blMsg');
-  const KEY = 'vk_blog_posts';
-  let started = false, libs = null;
 
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? esc(u) : '');
-  const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  const api = async (path) => {
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 60000);
-    try {
-      const r = await fetch(API + path, { signal: c.signal });
-      if (!r.ok) throw new Error(r.status);
-      return await r.json();
-    } finally { clearTimeout(t); }
+  const $ = id => document.getElementById(id);
+  const listEl = $('blList');
+  const postEl = $('blPost');
+  const gridEl = $('blGrid');
+  const msgEl = $('blMsg');
+  const KEY = 'vk_blog_posts';
+
+  let started = false;
+  let libs = null;
+  let clientPromise = null;
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+  );
+
+  const safeUrl = u => /^https:\/\//i.test(u || '') ? esc(u) : '';
+
+  const fmt = d => {
+    const date = new Date(d);
+    return Number.isNaN(date.getTime())
+      ? ''
+      : date.toLocaleDateString('en-IN', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
   };
-  const loadScript = (src) => new Promise((ok, no) => {
-    const s = document.createElement('script');
-    s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+
+  const loadScript = src => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Could not load ' + src));
+    document.head.appendChild(script);
   });
+
+  async function getDb() {
+    if (!clientPromise) {
+      clientPromise = (async () => {
+        await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+        await loadScript('supabase-config.js');
+
+        if (!window.supabase || !window.SUPABASE_URL ||
+            !window.SUPABASE_PUBLISHABLE_KEY) {
+          throw new Error('Supabase configuration is missing.');
+        }
+
+        return window.supabase.createClient(
+          window.SUPABASE_URL,
+          window.SUPABASE_PUBLISHABLE_KEY
+        );
+      })();
+    }
+
+    return clientPromise;
+  }
+
   const loadLibs = () => libs || (libs = Promise.all([
     loadScript('https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js'),
     loadScript('https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js')
   ]).then(() => {
-    DOMPurify.addHook('afterSanitizeAttributes', (n) => {
-      if (n.tagName === 'A') { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer'); }
+    DOMPurify.addHook('afterSanitizeAttributes', node => {
+      if (node.tagName === 'A') {
+        node.setAttribute('target', '_blank');
+        node.setAttribute('rel', 'noopener noreferrer');
+      }
     });
   }));
 
   function renderList(posts) {
     msgEl.hidden = true;
-    if (!posts.length) { gridEl.innerHTML = ''; msgEl.hidden = false; msgEl.textContent = 'No posts yet. First one is coming soon.'; return; }
-    gridEl.innerHTML = posts.map((p, n) => `<button type="button" class="glass-card bl-card idl-in" style="--i:${n}" data-slug="${esc(p.slug)}" aria-label="Read ${esc(p.title)}">
-      <div class="bl-cover">${safeUrl(p.cover) ? `<img src="${safeUrl(p.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
-      <div class="bl-body"><span class="bl-date">${fmt(p.createdAt)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p>
-      <div class="pill-group">${(p.tags || []).slice(0, 3).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div></button>`).join('');
+
+    if (!posts.length) {
+      gridEl.innerHTML = '';
+      msgEl.hidden = false;
+      msgEl.textContent = 'No posts yet. First one is coming soon.';
+      return;
+    }
+
+    gridEl.innerHTML = posts.map((p, n) => `
+      <button type="button" class="glass-card bl-card idl-in"
+        style="--i:${n}" data-slug="${esc(p.slug)}"
+        aria-label="Read ${esc(p.title)}">
+        <div class="bl-cover">
+          ${safeUrl(p.cover) ? `<img src="${safeUrl(p.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+        </div>
+        <div class="bl-body">
+          <span class="bl-date">${fmt(p.createdAt)}</span>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.excerpt)}</p>
+          <div class="pill-group">
+            ${(p.tags || []).slice(0, 3).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+      </button>
+    `).join('');
   }
 
   async function load() {
     started = true;
+
     let cached = null;
-    try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (cached && cached.length) renderList(cached);
-    else gridEl.innerHTML = '<div class="bl-skel"></div><div class="bl-skel"></div><div class="bl-skel"></div>';
     try {
-      const posts = await api('/api/posts');
-      try { localStorage.setItem(KEY, JSON.stringify(posts)); } catch (e) {}
+      cached = JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {}
+
+    if (cached && cached.length) {
+      renderList(cached);
+    } else {
+      gridEl.innerHTML =
+        '<div class="bl-skel"></div><div class="bl-skel"></div><div class="bl-skel"></div>';
+    }
+
+    try {
+      const db = await getDb();
+
+      const { data, error } = await db
+        .from('blog_posts')
+        .select('id,title,slug,excerpt,content,cover_image_url,tags,status,published_at,created_at')
+        .eq('status', 'published')
+        .order('published_at', { ascending: false });
+
+      if (error) throw error;
+
+      const posts = (data || []).map(p => ({
+        ...p,
+        cover: p.cover_image_url,
+        createdAt: p.published_at || p.created_at
+      }));
+
+      localStorage.setItem(KEY, JSON.stringify(posts));
       renderList(posts);
     } catch (e) {
+      console.error('Blog loading error:', e);
       started = false;
-      if (!cached || !cached.length) { gridEl.innerHTML = ''; msgEl.hidden = false; msgEl.textContent = 'The blog server is waking up or unreachable. Please try again in a minute.'; }
+
+      if (!cached || !cached.length) {
+        gridEl.innerHTML = '';
+        msgEl.hidden = false;
+        msgEl.textContent = 'Could not load the blog. Please try again later.';
+      }
     }
   }
 
   async function open(slug) {
-    postEl.hidden = false; listEl.hidden = true;
+    postEl.hidden = false;
+    listEl.hidden = true;
     postEl.innerHTML = '<div class="bl-skel"></div>';
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
     try {
-      const [p] = await Promise.all([api('/api/posts/' + encodeURIComponent(slug)), loadLibs()]);
-      const html = DOMPurify.sanitize(marked.parse(p.content));
-      const mins = Math.max(1, Math.round(p.content.split(/\s+/).length / 200));
-      postEl.innerHTML = `<button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button>
-        <h1>${esc(p.title)}</h1><p class="bl-meta">${fmt(p.createdAt)} · ${mins} min read</p>
-        <div class="pill-group" style="margin-bottom:1.2rem">${(p.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div>
-        ${safeUrl(p.cover) ? `<img class="bl-hero" src="${safeUrl(p.cover)}" alt="" onerror="this.remove()">` : ''}
+      const db = await getDb();
+
+      const [{ data: p, error },] = await Promise.all([
+        db.from('blog_posts')
+          .select('title,slug,excerpt,content,cover_image_url,tags,published_at,created_at')
+          .eq('slug', slug)
+          .eq('status', 'published')
+          .single()
+          .then(result => result),
+        loadLibs()
+      ]);
+
+      if (error) throw error;
+      if (!p) throw new Error('Post not found.');
+
+      const html = DOMPurify.sanitize(marked.parse(p.content || ''));
+      const mins = Math.max(1, Math.round((p.content || '').split(/\s+/).length / 200));
+      const cover = safeUrl(p.cover_image_url);
+
+      postEl.innerHTML = `
+        <button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button>
+        <h1>${esc(p.title)}</h1>
+        <p class="bl-meta">${fmt(p.published_at || p.created_at)} · ${mins} min read</p>
+        <div class="pill-group" style="margin-bottom:1.2rem">
+          ${(p.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+        </div>
+        ${cover ? `<img class="bl-hero" src="${cover}" alt="" onerror="this.remove()">` : ''}
         <div class="bl-prose">${html}</div>
-        <div style="margin-top:2rem"><button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button></div>`;
-      postEl.classList.remove('idl-in'); void postEl.offsetWidth; postEl.classList.add('idl-in');
+        <div style="margin-top:2rem">
+          <button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button>
+        </div>
+      `;
+
+      postEl.classList.remove('idl-in');
+      void postEl.offsetWidth;
+      postEl.classList.add('idl-in');
     } catch (e) {
-      postEl.innerHTML = '<button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button><p style="margin-top:1rem;color:var(--mint)">Could not load this post. Please try again.</p>';
+      console.error('Blog article error:', e);
+      postEl.innerHTML = `
+        <button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button>
+        <p style="margin-top:1rem;color:var(--mint)">Could not load this post. Please try again.</p>
+      `;
     }
   }
-  const close = () => { postEl.hidden = true; listEl.hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
-  view.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-slug],[data-bl-back]');
-    if (!t) return;
-    t.dataset.slug ? open(t.dataset.slug) : close();
+  const close = () => {
+    postEl.hidden = true;
+    listEl.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  view.addEventListener('click', e => {
+    const target = e.target.closest('[data-slug],[data-bl-back]');
+    if (!target) return;
+    if (target.dataset.slug) open(target.dataset.slug);
+    else close();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !view.hidden && !postEl.hidden) close(); });
-  const maybe = () => { if (!view.hidden && !started) load(); };
-  new MutationObserver(maybe).observe(view, { attributes: true, attributeFilter: ['hidden'] });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !view.hidden && !postEl.hidden) close();
+  });
+
+  const maybe = () => {
+    if (!view.hidden && !started) load();
+  };
+
+  new MutationObserver(maybe).observe(view, {
+    attributes: true,
+    attributeFilter: ['hidden']
+  });
+
   maybe();
 })();
+
 
 /* --------------------------------------------------------------------------
    9. OPENING SEQUENCE
