@@ -2278,6 +2278,7 @@ main.container {
 .bl-card:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .bl-cover{height:150px;background:linear-gradient(160deg,var(--leaf),var(--deep));overflow:hidden}
 .bl-cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-smooth)}
+.bl-cover img.bl-image-failed,.bl-hero.bl-image-failed{display:none!important}
 .bl-card:hover .bl-cover img{transform:scale(1.05)}
 .bl-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
 .bl-date{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
@@ -5094,7 +5095,7 @@ document.addEventListener('DOMContentLoaded', () => {
         style="--i:${n}" data-slug="${esc(p.slug)}"
         aria-label="Read ${esc(p.title)}">
         <div class="bl-cover">
-          ${safeUrl(p.cover) ? `<img src="${safeUrl(p.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          ${safeUrl(p.cover) ? `<img src="${safeUrl(p.cover)}" alt="" loading="lazy" onerror="this.classList.add('bl-image-failed')">` : ''}
         </div>
         <div class="bl-body">
           <span class="bl-date">${fmt(p.createdAt)}</span>
@@ -5187,7 +5188,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="pill-group" style="margin-bottom:1.2rem">
           ${(p.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
         </div>
-        ${cover ? `<img class="bl-hero" src="${cover}" alt="" onerror="this.remove()">` : ''}
+        ${cover ? `<img class="bl-hero" src="${cover}" alt="" loading="lazy" onerror="this.classList.add('bl-image-failed')">` : ''}
         <div class="bl-prose">${html}</div>
         <div style="margin-top:2rem">
           <button type="button" class="btn btn-glass btn-sm" data-bl-back>← Back to Blog</button>

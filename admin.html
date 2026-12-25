@@ -24,6 +24,8 @@ button.d{color:#ff9d9d}
 .tag{font-size:.7rem;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--lime);color:var(--lime)}
 #msg{color:var(--lime);min-height:1.4em;overflow-wrap:anywhere}
 small{color:var(--sage)}
+.upload-preview{display:block;max-width:100%;max-height:220px;object-fit:contain;border-radius:14px;margin:.5rem 0 1rem;border:1px solid rgba(255,255,255,.18)}
+.upload-help{display:block;margin:-.35rem 0 .7rem;color:var(--sage);font-size:.78rem}
 </style>
 </head>
 <body>
@@ -59,6 +61,13 @@ small{color:var(--sage)}
 <input id="tags">
 <label>Cover image URL (HTTPS only)</label>
 <input id="cover" type="url" placeholder="https://...">
+<label>Or upload a cover image</label>
+<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
+<small class="upload-help">JPG, PNG or WebP · Maximum 5 MB</small>
+<div class="row">
+  <button type="button" id="uploadCover">Upload image</button>
+</div>
+<img id="coverPreview" class="upload-preview" alt="Cover image preview" hidden>
 <label>Content (Markdown)</label>
 <textarea id="content"></textarea>
 <label><input id="pub" type="checkbox" style="width:auto;margin-right:.5rem">Published</label>
@@ -148,6 +157,9 @@ small{color:var(--sage)}
     $('excerpt').value = post?.excerpt || '';
     $('tags').value = (post?.tags || []).join(', ');
     $('cover').value = post?.cover_image_url || '';
+    $('coverPreview').src = post?.cover_image_url || '';
+    $('coverPreview').hidden = !post?.cover_image_url;
+    $('coverFile').value = '';
     $('content').value = post?.content || '';
     $('pub').checked = post?.status === 'published';
     $('del').hidden = !post;
@@ -237,6 +249,82 @@ small{color:var(--sage)}
     }
 
     fill(data);
+  };
+
+
+  $('coverFile').addEventListener('change', () => {
+    const file = $('coverFile').files[0];
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      say('Choose a JPG, PNG or WebP image.');
+      $('coverFile').value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      say('Image must be 5 MB or smaller.');
+      $('coverFile').value = '';
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    $('coverPreview').src = previewUrl;
+    $('coverPreview').hidden = false;
+    say('Image selected. Press Upload image.');
+  });
+
+  $('uploadCover').onclick = async () => {
+    const file = $('coverFile').files[0];
+
+    if (!currentUser) {
+      say('Please sign in again before uploading.');
+      return;
+    }
+
+    if (!file) {
+      say('Choose an image first.');
+      return;
+    }
+
+    const extensions = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp'
+    };
+
+    if (!extensions[file.type] || file.size > 5 * 1024 * 1024) {
+      say('Use JPG, PNG or WebP up to 5 MB.');
+      return;
+    }
+
+    const path = `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extensions[file.type]}`;
+
+    say('Uploading image...');
+
+    const { data, error } = await db.storage
+      .from('blog-images')
+      .upload(path, file, {
+        cacheControl: '3600',
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) {
+      say('Upload failed: ' + error.message);
+      return;
+    }
+
+    const { data: publicData } = db.storage
+      .from('blog-images')
+      .getPublicUrl(data.path);
+
+    $('cover').value = publicData.publicUrl;
+    $('coverPreview').src = publicData.publicUrl;
+    $('coverPreview').hidden = false;
+    $('coverFile').value = '';
+
+    say('Image uploaded. Save the post to keep the image URL.');
   };
 
   $('save').onclick = async () => {
